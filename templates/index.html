@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Explorer</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+
+  <main>
+    <!-- Hero Search Section -->
+    <section id="search-section">
+      <div id="hero">
+        <h1>🎬 Movie Explorer</h1>
+        <p id="hero-sub">Search millions of movies, trailers, and more.</p>
+        <form id="search-form">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search for a movie..."
+            autocomplete="off"
+          />
+          <button type="submit">Search</button>
+        </form>
+        <p id="error-msg" class="hidden"></p>
+        <span id="clear-btn" class="hidden">clear results</span>
+      </div>
+    </section>
+
+    <!-- Loading Spinner -->
+    <div id="spinner" class="hidden">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Search Results -->
+    <section id="results-section" class="hidden">
+      <div id="results-grid"></div>
+    </section>
+
+    <!-- Movie Detail View -->
+    <section id="detail-section" class="hidden">
+      <button id="back-btn">&larr; Back to Results</button>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

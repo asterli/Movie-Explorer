@@ -1,0 +1,275 @@
+# AI-Assisted Development Log
+# Movie Finder - CSCI 571 Assignment 2
+# Student Name: Aster Li
+# Date: 4/7/2026
+
+================================================================================
+SESSION 1: Initial MVP and Learning
+================================================================================
+
+PROMPT 1:
+"Create the project files in the following structure but leave the files blank.
+app.py
+requirements.txt
+Dockerfile
+static/
+-css/
+--styles.css
+-js/
+--app.js
+templates/
+-index.html"
+
+AI RESPONSE SUMMARY:
+- Created the project file tree with blank files
+
+WHAT I LEARNED / NOTES:
+- Claude created the files and populated them in my repository
+
+ISSUES ENCOUNTERED / HOW I FIXED IT:
+- N/A
+
+--------------------------------------------------------------------------------
+
+PROMPT 2:
+"Create an MVP for a Movie Explorer application that allows users to search for 
+movies, view details, and watch trailers."
+
+AI RESPONSE SUMMARY:
+- Code for app.py, requirements.txt, Dockerfile, index.html, styles.css, anad app.js
+- A summary of each updated file and what was built
+- Connected API endpoints
+- Showed me how to run the program locally
+
+WHAT I LEARNED:
+- The generated code is a Minimum Viable Product, providing a very plain and basic template for me to work off of
+- My API keys should be kept in a .env file that will be ignored when I push to git through a .gitignore
+
+ISSUES ENCOUNTERED:
+- Typing anything into the search bar and pressing "Search" results in an outputted "TMDB request failed"
+- There are no dynamic media queries in the CSS adapting to different screen resolutions
+
+HOW I FIXED IT:
+- Created a .env file with my API keys and encapsulated the .env file with a .gitignore file
+- TMDB Error: prompted Claude -> PROMPT 3
+- Responsiveness: prompted Claude -> PROMPT 5
+
+--------------------------------------------------------------------------------
+
+PROMPT 3:
+"When I type anything in the search bar and press the Search button, the page outputs text that reads "TMDB request failed". Why would this be happening and how would I fix it?"
+
+AI RESPONSE SUMMARY:
+- Steps on how to install python-dotenv
+- Code to handle automatic API key loading through load_dotenv() in app.js
+
+WHAT I LEARNED / NOTES:
+- Attempting to run my program locally using source.env sets variables in the current shell but doesn't export them to child processes like Python
+- I needed to install dotenv to handle this automatically
+- I can add python-dotenv into the requirements.txt so installation is concise and less overhead
+
+ISSUES ENCOUNTERED:
+- No subsequent issues stemmed from this
+
+HOW I FIXED IT:
+``` terminal
+pip3 install python-dotenv
+python3 app.py
+```
+
+--------------------------------------------------------------------------------
+
+PROMPT 4:
+"is there a difference between the tmdb api read access token vs. the tmdb api key?"
+
+AI RESPONSE SUMMARY:
+- Explanation between these two different API strings
+
+WHAT I LEARNED / NOTES:
+- They are two different methods for the same API
+- Both work fine but since my code already uses the api_key query parameter, I should use the one labeled "API Key"
+
+ISSUES ENCOUNTERED / HOW I FIXED IT:
+- N/A
+
+--------------------------------------------------------------------------------
+
+PROMPT 5:
+"Can you add CSS media queries to enable responsive web design on different screen resolutions?"
+
+AI RESPONSE SUMMARY:
+- Added CSS media queries for tablet sizes and mobile sizes
+
+WHAT I LEARNED / NOTES:
+- Introducing media queries for tablet (<= 768px) and mobile (<= 480px) is sufficient enough for responsive web design for my local web app
+- There's no use in redundancy to account for many different screen resolutions
+- For smaller resolutions, we can utilize vertically stacking page components for a smoother look
+- We can also tighten font and spacing when the resolution is really small (ie. on mobile)
+
+ISSUES ENCOUNTERED
+- No subsequent issues stemmed from this
+
+HOW I FIXED IT:
+- Used the CSS media query code that Claude generated and pasted it to the bottom of my styles.css
+
+================================================================================
+SESSION 2: Styling and UI
+================================================================================
+
+PROMPT 6:
+"For the initial search page, can we create UI where the background is a gradient dark blue. The Movie Explorer text and search functionality is in the foreground."
+
+AI RESPONSE SUMMARY:
+- Updated CSS to be closer to my description
+
+WHAT I LEARNED / NOTES:
+- My UI matches the demo UI more
+- I can tell the LLM what I want for the UI, and it rewrote the entire styles.css file
+- Claude also wrote new media queries for the new UI design
+
+ISSUES ENCOUNTERED:
+- The background color only extends to 1/2 of the page height and has black borders on the width
+
+HOW I FIXED IT:
+- Background does not fill the entire page: prompted Claude -> prompt 7
+
+--------------------------------------------------------------------------------
+
+PROMPT 7:
+"The background color does not extend the full page, it only covers a subset of the page, and has black borders on the bottom and sides of the page. can you fix this?"
+
+AI RESPONSE SUMMARY:
+- Updated CSS so that the background now extends the full page
+
+WHAT I LEARNED / NOTES:
+- The UI now matches very close to the demo UI
+- The gradient was initially only set on the #search-section element, not the full page
+- I need to be careful to apply CSS styles I want to affect the entire page to the body element
+
+CODE SNIPPET I USED:
+``` styles.css
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0d1b2a 0%, #1a1a2e 50%, #0d2137 100%);
+  background-attachment: fixed;
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+```
+
+ISSUES ENCOUNTERED:
+- Specific movie details do not display the rating nor the poster
+
+HOW I FIXED IT:
+- Movie details: prompted Claude -> prompt 8
+
+--------------------------------------------------------------------------------
+
+PROMPT 8:
+"Can you also implement code to display the ratings and movie poster when I click on a movie for movie details?"
+
+AI RESPONSE SUMMARY:
+- Add vote_average and poster_path to the detail endpoint to app.py
+- Updated .js and .css to display these two new components
+
+WHAT I LEARNED / NOTES:
+- In this scenario, it is good to hide the movie poster on mobile so that the layout stays clean and not too overwhelming/cluttered for the user
+- We already have the bigger movie poster as the header for the movie details, so having it twice would be redundant
+
+CODE SNIPPET I USED:
+``` app.py
+    return jsonify({
+        ...
+        'poster_path': m.get('poster_path'),
+        'rating': m.get('vote_average'),
+        ...
+    })
+```
+
+ISSUES ENCOUNTERED:
+- The UI for the movie details is boring and not as clean-looking as the demo UI
+
+HOW I FIXED IT:
+- Boring movie details: prompted Claude -> prompt 9
+
+--------------------------------------------------------------------------------
+
+PROMPT 9:
+"Can we put the ratings, runtime, and genres in pill shapes. They can all be inline and the pills can be different colors to represent ratings, runtime, and genres."
+
+AI RESPONSE SUMMARY:
+- Edited styles.css to introduce three pill styles, all inline
+- Gold -> ratings, Blue -> runtime, Red -> genres
+- Removed unused .detail-meta styles from styles.css
+
+WHAT I LEARNED / NOTES:
+- It is important to remove unused styles after changing code
+- Helps our code be more cohesive and less cluttered
+- It is my job to spot dead code when the LLM fails to do so
+- Adding pops of color to a page rather than leaving plain white text really helps with the web app looking cleaner
+
+ISSUES ENCOUNTERED:
+- No subsequent issues stemmed from this
+
+CODE SNIPPET I USED:
+``` app.js
+const ratingPill = movie.rating
+    ? `<span class="pill pill-rating">&#9733; ${movie.rating.toFixed(1)}/10</span>`
+    : '';
+
+  const runtimePill = movie.runtime && movie.runtime !== 'N/A'
+    ? `<span class="pill pill-runtime">&#9201; ${escapeHtml(movie.runtime)}</span>`
+    : '';
+
+  const genrePills = movie.genres
+    ? movie.genres.split(', ').map(g => `<span class="pill pill-genre">${escapeHtml(g)}</span>`).join('')
+    : '';
+```
+
+--------------------------------------------------------------------------------
+
+PROMPT 10:
+"can you add a "clear results" functionality that removed text from the searchbar and resets the search result page?"
+
+AI RESPONSE SUMMARY:
+- Added a button element next to the search button that allowed user to clear results
+
+WHAT I LEARNED:
+- I implemented this because I thought it would be useful
+
+ISSUES ENCOUNTERED:
+- No subsequent issues stemmed from this
+
+CODE SNIPPET I USED:
+``` app.js
+backBtn.addEventListener('click', () => {
+  hideDetail();
+  showResults();
+});
+
+clearBtn.addEventListener('click', () => {
+  searchInput.value = '';
+  clearError();
+  hideResults();
+  hideDetail();
+  clearBtn.classList.add('hidden');
+  searchInput.focus();
+});
+```
+
+================================================================================
+REFLECTION
+================================================================================
+
+Most useful AI assistance:
+- Setting up the Flask backend as an API proxy to keep API keys server-side
+- CSS layout for the detail view (pills, flexbox, responsive breakpoints)
+- Debugging environment variable issues when it comes to using API keys
+
+What I would do differently:
+- Ask for the .env / python-dotenv setup from the start instead of discovering the issue at runtime
+- I should ask more specific questions about layout early on (e.g. trailer position, pill styling) rather than iterating on them after the fact
+- I have used Claude for both assignments, next time I might try Codex or Gemini for vibe coding and prompt engineering
+
+Time spent: ~3 hours
+AI tools used: Claude

@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+Assignment2.pdf
+Assignment2_Rubric.pdf
+process_log_SAMPLE.txt
